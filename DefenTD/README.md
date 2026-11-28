@@ -11,7 +11,7 @@ check a phone number, email, link, QR code, screenshot, or pasted message agains
 **Option B – with backend (recommended for the demo):**
 ```bash
 node server/server.js                         # Node 18+, no npm install needed
-ANTHROPIC_API_KEY=sk-ant-... node server/server.js   # also turns on the AI second opinion
+API_KEY=sk-ant-... node server/server.js   # also turns on the AI second opinion
 ```
 Open http://localhost:3000 (on a phone on the same Wi-Fi: http://<your-laptop-ip>:3000).
 
