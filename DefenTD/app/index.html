@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TD Mobile – DefenTD demo</title>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#008a00;--g2:#006b00;--bg:#f2f4f2;--card:#fff;--tx:#1d2b1d;--mut:#667366;--ln:#e1e6e1;--bad:#c4262e;--badbg:#fde9ea;--warn:#8a5a00;--warnbg:#fff3d6;--okbg:#e4f4e4;--out:#d9ded9;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101510;--card:#1a211a;--tx:#e8efe8;--mut:#9aa89a;--ln:#2a342a;--badbg:#3a1a1c;--warnbg:#3a2e12;--okbg:#17301a;--out:#050805;--warn:#f0c060;--bad:#ff8a90}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{font-family:"Open Sans",system-ui,sans-serif;background:var(--out);color:var(--tx);display:flex;justify-content:center;align-items:center;font-size:15px}
+#phone{width:100%;max-width:400px;height:100%;max-height:820px;background:var(--bg);position:relative;overflow:hidden;display:flex;flex-direction:column}
+@media(min-width:500px){#phone{border-radius:38px;border:9px solid #111;height:min(820px,96vh)}}
+.hdr{background:var(--g);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:12px;flex:none}
+.hdr h1{font-size:18px;margin:0;font-weight:700;flex:1}
+.logo{background:#fff;color:var(--g);font-weight:700;border-radius:7px;width:32px;height:32px;display:grid;place-items:center;font-size:16px}
+.ib{background:none;border:0;color:#fff;font-size:22px;cursor:pointer;padding:2px 6px}
+.scr{flex:1;overflow-y:auto;display:none;flex-direction:column}.scr.on{display:flex}
+.pad{padding:14px}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:14px;margin-bottom:12px}
+.acc{display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+.acc b{display:block}.acc small{color:var(--mut)}.amt{font-weight:700;font-size:17px}
+.row{display:flex;align-items:center;gap:12px;padding:15px 16px;background:var(--card);border-bottom:1px solid var(--ln);cursor:pointer;font-weight:600}
+.row small{display:block;font-weight:400;color:var(--mut)}.row .ar{margin-left:auto;color:var(--mut)}
+.row.hl{border-left:5px solid var(--g)}
+.tag{background:var(--g);color:#fff;border-radius:10px;font-size:11px;padding:2px 8px;margin-left:6px}
+.nav{display:flex;background:var(--card);border-top:1px solid var(--ln);flex:none}
+.nav button{flex:1;background:none;border:0;padding:9px 0 8px;color:var(--mut);font:600 11px "Open Sans",sans-serif;cursor:pointer}
+.nav button span{display:block;font-size:20px}.nav button.on{color:var(--g)}
+h3{margin:4px 0 10px;font-size:13px;color:var(--mut);font-weight:600}
+/* chat */
+#log{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px}
+.m{max-width:88%;padding:10px 13px;border-radius:16px;line-height:1.4;word-wrap:break-word;overflow-wrap:anywhere}
+.m.b{background:var(--card);border:1px solid var(--ln);border-bottom-left-radius:4px;align-self:flex-start}
+.m.u{background:var(--g);color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
+.m img{max-width:100%;border-radius:8px;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:7px;padding:0 12px 8px;flex:none}
+.chip{border:1.5px solid var(--g);color:var(--g);background:var(--card);border-radius:18px;padding:6px 12px;font:600 13px "Open Sans",sans-serif;cursor:pointer}
+.chip.s{border-color:var(--ln);color:var(--mut);font-weight:400}
+.bar{display:flex;gap:8px;padding:10px 12px;background:var(--card);border-top:1px solid var(--ln);align-items:flex-end;flex:none}
+.bar textarea{flex:1;border:1.5px solid var(--ln);border-radius:20px;padding:9px 14px;font:inherit;resize:none;background:var(--bg);color:var(--tx);max-height:90px}
+.bar textarea:focus,.chip:focus-visible,.row:focus-visible{outline:2px solid var(--g)}
+.rb{width:40px;height:40px;border-radius:50%;border:0;background:var(--g);color:#fff;font-size:18px;cursor:pointer;flex:none}
+.rb.ghost{background:var(--bg);color:var(--g);border:1.5px solid var(--ln)}
+.vd{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:10px;font-weight:700;margin-bottom:10px}
+.vd.ok{background:var(--okbg);color:var(--g2)}.vd.bad{background:var(--badbg);color:var(--bad)}.vd.warn{background:var(--warnbg);color:var(--warn)}
+@media(prefers-color-scheme:dark){.vd.ok{color:#7ddf7d}}
+.vd i{font-style:normal;font-size:24px}
+.f{padding:7px 0;border-top:1px solid var(--ln);font-size:13.5px}.f b{margin-right:4px}
+.f.bad b{color:var(--bad)}.f.ok b{color:var(--g)}.f.warn b{color:var(--warn)}
+.tone{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.tone span{background:var(--bg);border:1px solid var(--ln);border-radius:12px;padding:3px 10px;font-size:12px}
+.steps{margin:8px 0 0;padding-left:18px;font-size:13.5px}.act{display:flex;gap:8px;margin-top:10px}
+.act button{flex:1;padding:8px;border-radius:8px;font:600 13px "Open Sans",sans-serif;cursor:pointer;border:1.5px solid var(--g);background:var(--card);color:var(--g)}
+.act button.p{background:var(--g);color:#fff}
+.ocr{background:var(--bg);border-left:3px solid var(--ln);padding:6px 9px;font-size:12.5px;color:var(--mut);margin:6px 0;border-radius:4px}
+.dots span{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:var(--mut);animation:b 1s infinite}.dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}
+@keyframes b{50%{transform:translateY(-4px)}}@media(prefers-reduced-motion:reduce){.dots span{animation:none}}
+#sheet{position:absolute;inset:auto 0 0 0;max-height:75%;overflow-y:auto;background:var(--card);border-radius:20px 20px 0 0;padding:16px;box-shadow:0 -6px 30px #0006;display:none;z-index:5}
+#sheet.on{display:block}#sheet code{font-size:12px;display:block;padding:3px 0}
+#toast{position:absolute;left:50%;bottom:90px;transform:translateX(-50%);background:#222;color:#fff;padding:9px 16px;border-radius:20px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9;white-space:nowrap}#toast.on{opacity:1}
+</style><script src="https://cdnjs.cloudflare.com/ajax/libs/jsQR/1.4.0/jsQR.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/5.1.1/tesseract.min.js"></script>
+</head><body>
+<div id="phone">
+
+<!-- HOME -->
+<section class="scr on" id="home">
+ <div class="hdr"><div class="logo">TD</div><h1>Accounts</h1><button class="ib" aria-label="Settings" onclick="go('settings')">⚙</button></div>
+ <div class="pad">
+  <h3>Bank accounts</h3>
+  <div class="card acc"><div><b>TD Every Day Chequing</b><small>•••• 4821</small></div><div class="amt">$3,482.19</div></div>
+  <div class="card acc"><div><b>TD ePremium Savings</b><small>•••• 9027</small></div><div class="amt">$12,940.55</div></div>
+  <h3>Credit cards</h3>
+  <div class="card acc"><div><b>TD Cash Back Visa</b><small>•••• 6613</small></div><div class="amt">$418.70</div></div>
+  <div class="card" style="border-left:5px solid var(--g);cursor:pointer" onclick="go('defentd')"><b>Got a suspicious call or email?</b><br><small style="color:var(--mut)">Check it with DefenTD before you share anything.</small></div>
+ </div>
+</section>
+
+<!-- SETTINGS -->
+<section class="scr" id="settings">
+ <div class="hdr"><button class="ib" aria-label="Back" onclick="go('home')">‹</button><h1>Settings</h1></div>
+ <div class="row" onclick="soon()">👤 <div>Profile<small>Name, address, contact info</small></div><span class="ar">›</span></div>
+ <div class="row" onclick="soon()">🔔 <div>Notifications<small>Alerts and reminders</small></div><span class="ar">›</span></div>
+ <div class="row" onclick="soon()">🔒 <div>Sign-in &amp; security<small>Password, biometrics</small></div><span class="ar">›</span></div>
+ <div class="row hl" tabindex="0" onclick="go('defentd')" onkeydown="if(event.key==='Enter')go('defentd')">🛡️ <div>DefenTD <span class="tag">New</span><small>Is it really TD? Check calls, emails, links</small></div><span class="ar">›</span></div>
+ <div class="row" onclick="soon()">🌐 <div>Language<small>English</small></div><span class="ar">›</span></div>
+ <div class="row" onclick="soon()">❓ <div>Help &amp; support</div><span class="ar">›</span></div>
+</section>
+
+<!-- DEFENTD -->
+<section class="scr" id="defentd">
+ <div class="hdr"><button class="ib" aria-label="Back" onclick="go('settings')">‹</button><h1>DefenTD</h1><button class="ib" aria-label="Demo registry" title="Demo registry" onclick="reg()">📋</button></div>
+ <div id="log"></div>
+ <div class="chips" id="chips"></div>
+ <div class="bar">
+  <button class="rb ghost" aria-label="Attach screenshot" onclick="shot.click()">📎</button>
+  <button class="rb ghost" aria-label="Scan QR code" onclick="qr.click()">▦</button>
+  <textarea id="in" rows="1" placeholder="Phone, email, link, or paste a message…"></textarea>
+  <button class="rb" aria-label="Send" onclick="send()">➤</button>
+ </div>
+ <input type="file" id="shot" accept="image/*" hidden><input type="file" id="qr" accept="image/*" hidden>
+</section>
+
+<nav class="nav" id="nav">
+ <button class="on" onclick="go('home')"><span>🏦</span>Accounts</button>
+ <button onclick="soon()"><span>⇄</span>Transfers</button>
+ <button onclick="soon()"><span>💳</span>Pay</button>
+ <button onclick="go('settings')"><span>☰</span>More</button>
+</nav>
+<div id="sheet"></div><div id="toast"></div>
+</div>
+
+<script>
+/* ---------- Demo "backend" registry (replace with real API) ---------- */
+const DB={
+ phone:{"18662223456":["ok","TD EasyLine (customer service)"],"18005550142":["ok","TD Fraud Prevention line"],
+  "18885550199":["bad","Reported: AI-voice scam impersonating TD"],"14165550123":["bad","Reported: spoofed “TD Security” caller"]},
+ email:{"alerts@td.com":["ok","TD account alerts"],"noreply@td.com":["ok","TD notifications"],
+  "security@td-secure.com":["bad","Reported phishing sender"],"support@td.sewcure.com":["bad","Typo-squat domain"]},
+ domain:{"td.com":["ok","Official TD domain"],"tdcanadatrust.com":["ok","Official TD Canada Trust domain"],
+  "td.secure":["bad","Fake domain — not a real TD address"],"td.sewcure.com":["bad","Typo-squat of “secure” — clone site"],
+  "td-canadatrust-login.com":["bad","Reported phishing site"],"tdcanadatrust.support":["bad","Look-alike domain"]}
+};
+const SAFE=["td.com","tdcanadatrust.com"],SHORT=["bit.ly","tinyurl.com","t.co","cutt.ly","is.gd","rb.gy"];
+const api=(fn,ms=900)=>new Promise(r=>setTimeout(()=>r(fn()),ms)); // simulated network call
+
+/* ---------- helpers ---------- */
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function lev(a,b){const d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;
+ for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length]}
+const norm=p=>{let d=p.replace(/\D/g,"");return d.length===10?"1"+d:d};
+const toast=t=>{const e=$("toast");e.textContent=t;e.classList.add("on");setTimeout(()=>e.classList.remove("on"),1800)};
+const soon=()=>toast("Not part of this demo");
+function go(id){document.querySelectorAll(".scr").forEach(s=>s.classList.toggle("on",s.id===id));
+ const n=document.querySelectorAll("#nav button");n.forEach(b=>b.classList.remove("on"));
+ n[id==="home"?0:3].classList.add("on");$("sheet").classList.remove("on");if(id==="defentd"&&!$("log").children.length)hello()}
+
+/* ---------- checks ---------- */
+function chkPhone(raw){const n=norm(raw),r=DB.phone[n];
+ if(r)return r[0]==="ok"?{l:"ok",t:`${raw} is a verified TD number`,w:r[1]}:{l:"bad",t:`${raw} is NOT TD`,w:r[1]};
+ return{l:"warn",t:`${raw} isn’t in TD’s verified list`,w:"Unknown number. TD never asks you to move money or share codes by phone."}}
+function chkDomain(h){h=h.toLowerCase().replace(/^www\./,"");
+ for(const d in DB.domain){const r=DB.domain[d];if(h===d||h.endsWith("."+d))return r[0]==="ok"?{l:"ok",t:`${h} is a real TD domain`,w:r[1]}:{l:"bad",t:`${h} is NOT TD`,w:r[1]}}
+ const parts=h.split("."),base=parts.length>1?parts[parts.length-2]:h;
+ if(/(^|[.-])td([.-]|$)/.test(h)||h.includes("tdcanada")||lev(base,"tdcanadatrust")<=3&&base.length>6)return{l:"bad",t:`${h} is NOT TD`,w:"Imitates TD’s name but isn’t a td.com or tdcanadatrust.com address."};
+ if(SHORT.includes(h))return{l:"warn",t:`${h} hides the real destination`,w:"Link shorteners can mask a fake site. TD doesn’t use them to ask for sign-in."};
+ return{l:"warn",t:`${h} is not a TD domain`,w:"Unknown site. Don’t sign in here."}}
+function chkEmail(e){e=e.toLowerCase();const r=DB.email[e];
+ if(r)return r[0]==="ok"?{l:"ok",t:`${e} is a verified TD sender`,w:r[1]}:{l:"bad",t:`${e} is NOT TD`,w:r[1]};
+ const d=chkDomain(e.split("@")[1]);return d.l==="ok"?{l:"warn",t:`${e} uses a TD domain but isn’t on the sender list`,w:"Could be spoofed. Check in the app."}:{...d,t:`Sender ${e}: ${d.t}`}}
+const SIG=[[/urgent|immediately|within \d+ ?(hours?|minutes?)|right now|last warning/i,"Urgent pressure",1],
+ [/suspend|locked|frozen|unauthori[sz]ed|fraud (alert|team)|arrest|legal action/i,"Threatening",1],
+ [/\b(pin|password|passcode|one.?time|otp|verification code|sin|card number|cvv)\b/i,"Asks for credentials",2],
+ [/gift ?card|bitcoin|crypto|\bwire\b|send (an? )?e-?transfer|move (your )?(money|funds)|safe account/i,"Asks you to move money",2],
+ [/\b(you won|prize|refund|reward)\b|\bfree (gift|money)/i,"Too-good-to-be-true",1],
+ [/click (here|the link)|verify your (account|identity)|log ?in (here|now)/i,"Pushes you to click",1]];
+function chkText(t){let s=0;const tags=[];SIG.forEach(([r,l,w])=>{if(r.test(t)){s+=w;tags.push(l)}});return{s,tags}}
+function extract(t){const em=[...t.matchAll(/[\w.+-]+@[\w-]+(\.[\w-]+)+/g)].map(m=>m[0]);
+ const t2=t.replace(/[\w.+-]+@[\w-]+(\.[\w-]+)+/g," ");
+ const ur=[...t2.matchAll(/(?:https?:\/\/)?(?:[a-z0-9-]+\.)+[a-z]{2,}(?:\/\S*)?/gi)].map(m=>m[0]);
+ const ph=[...t.matchAll(/(?:\+?1[\s.-]?)?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}/g)].map(m=>m[0].trim());
+ return{em,ur:ur.filter(u=>!/^\d/.test(u)),ph}}
+
+async function analyze(text){
+ const x=extract(text),F=[];
+ x.ph.forEach(p=>F.push(chkPhone(p)));x.em.forEach(e=>F.push(chkEmail(e)));
+ x.ur.forEach(u=>{let h=u.replace(/^https?:\/\//i,"").split(/[\/?#]/)[0];F.push(chkDomain(h))});
+ const T=chkText(text);
+ const bad=F.some(f=>f.l==="bad"),ok=F.some(f=>f.l==="ok"),warn=F.some(f=>f.l==="warn");
+ let v;if(bad||T.s>=3)v="bad";else if(ok&&!warn&&T.s===0)v="ok";else v="warn";
+ return api(()=>({v,F,T,empty:!F.length&&!T.tags.length}))}
+
+/* ---------- UI ---------- */
+function msg(h,c){const d=document.createElement("div");d.className="m "+c;d.innerHTML=h;$("log").appendChild(d);$("log").scrollTop=1e9;return d}
+function chips(a){$("chips").innerHTML="";a.forEach(([l,fn,s])=>{const b=document.createElement("button");b.className="chip"+(s?" s":"");b.textContent=l;b.onclick=fn;$("chips").appendChild(b)})}
+const EX=["td.sewcure.com","1-866-222-3456","1-888-555-0199","security@td-secure.com","https://td.secure/login","alerts@td.com"];
+function hello(){msg("Hi, I’m <b>DefenTD</b>. Before you share anything with someone who says they’re TD, send me what you got. I’ll check it against TD’s verified list.<br><br>You can type or paste a <b>phone number, email, link or message</b>, scan a <b>QR code</b>, or attach a <b>screenshot</b>.","b");menu()}
+function menu(){chips([["📞 Phone",()=>pick("Enter the phone number, e.g. 1-866-222-3456")],["✉️ Email",()=>pick("Enter the sender email")],["🔗 Link",()=>pick("Paste the link")],
+ ["▦ QR code",()=>qr.click()],["🖼️ Screenshot",()=>shot.click()],["💬 Paste text",()=>pick("Paste the message you received")],
+ ])}
+function pick(p){$("in").placeholder=p;$("in").focus()}
+$("in").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send()}});
+async function send(){const t=$("in").value.trim();if(!t)return;$("in").value="";$("in").placeholder="Phone, email, link, or paste a message…";msg(esc(t),"u");await run(t)}
+async function run(t,pre){const ty=msg('<span class="dots"><span></span><span></span><span></span></span>',"b");const r=await analyze(t);ty.remove();const m=msg((pre||"")+card(r),"b");if(!r.empty)ai(t).then(n=>{if(n){m.insertAdjacentHTML("beforeend",`<div class="ocr"><b>AI second opinion:</b> ${esc(n)}</div>`);$("log").scrollTop=1e9}});chips([["Check another",menu],["Report to TD",()=>toast("Report sent to TD Fraud (demo)")]])}
+function card(r){
+ if(r.empty)return"I couldn’t find a phone number, email, or link in that. Try adding the sender’s details, or paste the full message.";
+ const H={ok:["✅","Verified TD"],bad:["🚫","Not TD — do not respond"],warn:["⚠️","Can’t verify — treat as not TD"]}[r.v];
+ let h=`<div class="vd ${r.v}"><i>${H[0]}</i>${H[1]}</div>`;
+ r.F.forEach(f=>h+=`<div class="f ${f.l}"><b>${f.l==="ok"?"✓":f.l==="bad"?"✕":"!"}</b>${esc(f.t)}<br><small style="color:var(--mut)">${esc(f.w)}</small></div>`);
+ if(r.T.tags.length)h+=`<div class="f"><b>Tone of message</b></div><div class="tone">${r.T.tags.map(t=>`<span>${t}</span>`).join("")}</div><small style="color:var(--mut)">Scam risk from wording: ${r.T.s>=3?"High":r.T.s>=1?"Medium":"Low"}</small>`;
+ else if(r.F.length)h+=`<div class="tone"><span>Tone: neutral</span></div>`;
+ const S={ok:["You can still confirm by opening the TD app yourself.","Never share your PIN, password or codes with anyone."],
+  bad:["Don’t click, call back, or reply.","Hang up and call the number on the back of your card.","Never share your PIN, password or one-time codes.","Report it so TD can block it."],
+  warn:["Don’t share anything yet.","Contact TD using the app or the number on your card.","TD will never ask for your PIN or full password."]}[r.v];
+ return h+`<ol class="steps">${S.map(s=>`<li>${s}</li>`).join("")}</ol>`+(r.v!=="ok"?`<div class="act"><button class="p" onclick="toast('Reported to TD Fraud (demo)')">Report</button><button onclick="toast('Sender blocked (demo)')">Block</button></div>`:"")}
+
+/* optional LLM second opinion: needs server/server.js + ANTHROPIC_API_KEY */
+async function ai(t){try{const r=await fetch("api/llm",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:t})});if(!r.ok)return null;return(await r.json()).note}catch(_){return null}}
+fetch("api/registry").then(r=>r.ok?r.json():null).then(j=>{if(j)Object.assign(DB,j)}).catch(()=>{});
+/* screenshots: demo OCR returns sample text (production: on-device OCR) */
+const SAMPLES=["TD Security Alert: Your account is suspended. Verify your account within 2 hours at https://td.sewcure.com/login or call 1-888-555-0199. Enter your PIN to restore access.",
+ "TD: Your e-transfer was received. View details in the TD app. Questions? Call 1-866-222-3456. alerts@td.com",
+ "Congratulations! You won a $500 TD reward. Click here: bit.ly/td-prize and send a gift card to claim."];
+const KNOWN={"sms-fake-td-suspended": "TD Security Alert: Your account is suspended. Verify your account within 2 hours at https://td.sewcure.com/login or call 1-888-555-0199. Enter your PIN to restore access.", "email-fake-td-secure": "From: TD Canada Trust <security@td-secure.com>\nSubject: Action required - verify your identity\nDear customer, we detected unauthorized activity. Log in here within 24 hours: http://tdcanadatrust.support/verify or your account will be locked.", "sms-real-td-deposit": "TD: You have a new deposit. View details in the TD app. Questions? Call 1-866-222-3456 or email alerts@td.com", "sms-prize-giftcard": "Congratulations! You won a $500 TD reward. Click here: bit.ly/td-prize and send a gift card to claim."};
+shot.onchange=async e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f);msg(`<img src="${u}" alt="Uploaded screenshot">`,"u");
+ const ty=msg("Reading screenshot…","b");let txt=null,src="OCR";
+ const k=Object.keys(KNOWN).find(k=>f.name.toLowerCase().includes(k));
+ if(k){txt=KNOWN[k];src="demo sample";await api(()=>0,900)}
+ else if(window.Tesseract){try{const r=await Promise.race([Tesseract.recognize(f,"eng"),new Promise((_,j)=>setTimeout(j,15000))]);txt=r.data.text.trim()}catch(_){}}
+ if(!txt||txt.length<8){txt=SAMPLES[(f.size+f.name.length)%SAMPLES.length];src="demo fallback"}
+ ty.remove();await run(txt,`<div class="ocr"><b>Text found (${src}):</b><br>${esc(txt)}</div>`);shot.value=""};
+qr.onchange=async e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f);msg(`<img src="${u}" alt="Uploaded QR code">`,"u");
+ let val=null;try{const bm=await createImageBitmap(f);if(window.jsQR){const c=document.createElement("canvas");c.width=bm.width;c.height=bm.height;const x=c.getContext("2d");x.drawImage(bm,0,0);const q=jsQR(x.getImageData(0,0,c.width,c.height).data,c.width,c.height);if(q)val=q.data}if(!val&&"BarcodeDetector"in window){const r=await new BarcodeDetector({formats:["qr_code"]}).detect(bm);if(r[0])val=r[0].rawValue}}catch(_){}
+ const demo=!val;if(demo)val=(f.size%2)?"https://td.sewcure.com/qr-pay":"https://www.td.com/ca/en/personal-banking";
+ await run(val,`<div class="ocr"><b>QR points to${demo?" (couldn’t decode this image — showing a demo value)":""}:</b><br>${esc(val)}</div>`);qr.value=""};
+
+function reg(){const s=$("sheet");const L=(o,k)=>Object.entries(o).map(([a,[t,w]])=>`<code>${t==="ok"?"✅":"🚫"} ${a} — ${w}</code>`).join("");
+ s.innerHTML=`<b>Demo registry (JS “backend”)</b><p style="color:var(--mut);font-size:12.5px">Look-alike detection also catches new typos not listed here.</p><b>Phones</b>${L(DB.phone)}<br><b>Emails</b>${L(DB.email)}<br><b>Domains</b>${L(DB.domain)}<div class="act"><button class="p" onclick="$('sheet').classList.remove('on')">Close</button></div>`;s.classList.toggle("on")}
+</script></body></html>

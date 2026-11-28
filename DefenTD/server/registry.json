@@ -1,0 +1,64 @@
+{
+ "phone": {
+  "18662223456": [
+   "ok",
+   "TD EasyLine (customer service)"
+  ],
+  "18005550142": [
+   "ok",
+   "TD Fraud Prevention line"
+  ],
+  "18885550199": [
+   "bad",
+   "Reported: AI-voice scam impersonating TD"
+  ],
+  "14165550123": [
+   "bad",
+   "Reported: spoofed “TD Security” caller"
+  ]
+ },
+ "email": {
+  "alerts@td.com": [
+   "ok",
+   "TD account alerts"
+  ],
+  "noreply@td.com": [
+   "ok",
+   "TD notifications"
+  ],
+  "security@td-secure.com": [
+   "bad",
+   "Reported phishing sender"
+  ],
+  "support@td.sewcure.com": [
+   "bad",
+   "Typo-squat domain"
+  ]
+ },
+ "domain": {
+  "td.com": [
+   "ok",
+   "Official TD domain"
+  ],
+  "tdcanadatrust.com": [
+   "ok",
+   "Official TD Canada Trust domain"
+  ],
+  "td.secure": [
+   "bad",
+   "Fake domain — not a real TD address"
+  ],
+  "td.sewcure.com": [
+   "bad",
+   "Typo-squat of “secure” — clone site"
+  ],
+  "td-canadatrust-login.com": [
+   "bad",
+   "Reported phishing site"
+  ],
+  "tdcanadatrust.support": [
+   "bad",
+   "Look-alike domain"
+  ]
+ }
+}
